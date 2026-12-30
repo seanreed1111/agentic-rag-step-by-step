@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentic-rag-step-by-step"
+version = "0.1.0"
+description = "Build an agent that searches documents, one tool at a time, and see what each tool fixes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic==2.25.0",
+    "bm25s==0.3.18",
+    "httpx2==2.18.4",
+    "numpy==2.6.0",
+    "onnxruntime==1.32.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "tokenizers==1.0.1",
+]
+
+[project.scripts]
+steps = "agentic_rag.steps:main"
+drills = "agentic_rag.drills:main"
+sweep = "agentic_rag.sweep:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC", "RUF", "TID"]
+# RUF001: the filings quote words the way contracts do, with curly quotation marks.
+# ASYNC240: the one file read inside async code is small, and nothing else is waiting.
+ignore = ["RUF001", "ASYNC240"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"os.environ".msg = "Read configuration through agentic_rag.settings."
+"os.getenv".msg = "Read configuration through agentic_rag.settings."

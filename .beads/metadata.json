@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "agentic_rag_step_by_step",
+  "project_id": "0571a00f-0ab1-4776-a016-6d519e4e8f32"
+}

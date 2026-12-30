@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+
+# Your key and settings
+.env
+
+# The search model, downloaded once
+.cache/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

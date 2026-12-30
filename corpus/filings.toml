@@ -1,0 +1,42 @@
+# The filings, oldest first. Every company, person and number in them is invented.
+[[filings]]
+id = "agreement"
+title = "Term Loan Credit Agreement"
+date = 2021-03-12
+has_full_text = true
+
+[[filings]]
+id = "amendment-1"
+title = "First Amendment"
+date = 2021-10-20
+
+[[filings]]
+id = "amendment-2"
+title = "Second Amendment"
+date = 2022-08-09
+
+[[filings]]
+id = "waiver-1"
+title = "Limited Waiver"
+date = 2022-11-18
+
+[[filings]]
+id = "amendment-3"
+title = "Third Amendment (restates the whole agreement)"
+date = 2023-05-16
+has_full_text = true
+
+[[filings]]
+id = "agency-notice"
+title = "Notice of Change of Agent"
+date = 2024-02-05
+
+[[filings]]
+id = "amendment-4"
+title = "Fourth Amendment"
+date = 2024-06-28
+
+[[filings]]
+id = "amendment-5"
+title = "Fifth Amendment"
+date = 2025-09-30
